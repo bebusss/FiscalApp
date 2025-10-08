@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Meta tags for responsive design and SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FiscalPOP - Excelente y comprensivos servicios de facturación en línea, finanzas y proyecciones para tus proyectos personales">
+    <title>FiscalPOP - Facturación y Finanzas Personales</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="/css/main.css">
+    
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- Logo and brand name -->
+            <div class="navbar__brand">
+                <i class="fas fa-receipt"></i>
+                <span>FiscalPOP</span>
+            </div>
+            
+            <!-- Navigation menu -->
+            <ul class="navbar__nav">
+                <li><a href="#inicio" class="navbar__link navbar__link--active">Inicio</a></li>
+                <li><a href="#servicios" class="navbar__link">Servicios</a></li>
+                <li><a href="#planes" class="navbar__link">Planes</a></li>
+                <li><a href="#contacto" class="navbar__link">Contacto</a></li>
+                <li><a href="#login" class="btn btn--outline">Iniciar Sesión</a></li>
+            </ul>
+            
+            <!-- Mobile menu toggle -->
+            <button class="navbar__toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero__content">
+                <!-- Main headline -->
+                <h1 class="hero__title">
+                    FiscalPOP ofrece excelente y comprensivos servicios de 
+                    <span class="text-primary">facturación en línea</span>, 
+                    finanzas & proyecciones para tus proyectos personales.
+                </h1>
+                
+                <!-- Subtitle -->
+                <p class="hero__subtitle">
+                    Sabemos lo complicado y aburrido que son las finanzas. Queremos que disfrutes lo que te gusta hacer.
+                    <strong>Nosotros nos encargamos de lo demás.</strong>
+                </p>
+                
+                <!-- Call to action buttons -->
+                <div class="hero__actions">
+                    <button class="btn btn--primary btn--lg" id="start-free-trial">
+                        <i class="fas fa-rocket"></i>
+                        Prueba 1 mes GRATIS
+                    </button>
+                    <button class="btn btn--outline btn--lg" id="learn-more">
+                        <i class="fas fa-play"></i>
+                        Ver Demo
+                    </button>
+                </div>
+                
+                <!-- Trust indicators -->
+                <div class="hero__trust">
+                    <p><i class="fas fa-shield-alt"></i> 100% Seguro</p>
+                    <p><i class="fas fa-users"></i> +10,000 usuarios</p>
+                    <p><i class="fas fa-star"></i> 4.9/5 calificación</p>
+                </div>
+            </div>
+            
+            <!-- Hero image/illustration -->
+            <div class="hero__image">
+                <div class="hero__illustration">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="floating-card floating-card--1">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Facturación</span>
+                    </div>
+                    <div class="floating-card floating-card--2">
+                        <i class="fas fa-piggy-bank"></i>
+                        <span>Ahorros</span>
+                    </div>
+                    <div class="floating-card floating-card--3">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Reportes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <!-- Section header -->
+            <div class="section__header">
+                <h2 class="section__title">Nuestros Servicios</h2>
+                <p class="section__subtitle">
+                    Soluciones completas para manejar tus finanzas personales y profesionales
+                </p>
+            </div>
+            
+            <!-- Services grid -->
+            <div class="services__grid">
+                <!-- Service 1: Facturación Personal -->
+                <div class="service-card">
+                    <div class="service-card__icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <h3 class="service-card__title">Facturación Personal</h3>
+                    <p class="service-card__description">
+                        Crea y gestiona tus facturas de manera profesional. 
+                        Genera PDFs automáticamente y envía por email.
+                    </p>
+                    <ul class="service-card__features">
+                        <li><i class="fas fa-check"></i> Facturas ilimitadas</li>
+                        <li><i class="fas fa-check"></i> Plantillas personalizables</li>
+                        <li><i class="fas fa-check"></i> Envío automático por email</li>
+                        <li><i class="fas fa-check"></i> Historial completo</li>
+                    </ul>
+                    <div class="service-card__price">
+                        <span class="price__amount">$0</span>
+                        <span class="price__period">/mes</span>
+                    </div>
+                    <button class="btn btn--primary service-card__btn">Comenzar Gratis</button>
+                </div>
+                
+                <!-- Service 2: Cotizaciones -->
+                <div class="service-card service-card--featured">
+                    <div class="service-card__badge">Más Popular</div>
+                    <div class="service-card__icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="service-card__title">Cotizaciones</h3>
+                    <p class="service-card__description">
+                        Crea y cobra tus cotizaciones en una plataforma que te permite 
+                        comunicarte directamente con tu cliente.
+                    </p>
+                    <ul class="service-card__features">
+                        <li><i class="fas fa-check"></i> Completamente gratis</li>
+                        <li><i class="fas fa-check"></i> Comunicación directa</li>
+                        <li><i class="fas fa-check"></i> Seguimiento de estado</li>
+                        <li><i class="fas fa-check"></i> Conversión a factura</li>
+                    </ul>
+                    <div class="service-card__price">
+                        <span class="price__amount">$0</span>
+                        <span class="price__period">/mes</span>
+                    </div>
+                    <button class="btn btn--primary service-card__btn">Usar Gratis</button>
+                </div>
+                
+                <!-- Service 3: Profesional -->
+                <div class="service-card">
+                    <div class="service-card__icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="service-card__title">Profesional</h3>
+                    <p class="service-card__description">
+                        Para facilitar el proceso de Proyecciones, Movimientos y Presupuestos, 
+                        se conecta a tu cuenta bancaria.
+                    </p>
+                    <ul class="service-card__features">
+                        <li><i class="fas fa-check"></i> Conexión bancaria</li>
+                        <li><i class="fas fa-check"></i> Proyecciones automáticas</li>
+                        <li><i class="fas fa-check"></i> Presupuestos inteligentes</li>
+                        <li><i class="fas fa-check"></i> Reportes avanzados</li>
+                    </ul>
+                    <div class="service-card__price">
+                        <span class="price__amount">$29</span>
+                        <span class="price__period">/mes</span>
+                    </div>
+                    <button class="btn btn--outline service-card__btn">Prueba Gratis</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features__content">
+                <!-- Features list -->
+                <div class="features__list">
+                    <h2 class="features__title">Más que sólo Facturación</h2>
+                    <p class="features__subtitle">
+                        FiscalPOP Profesional ofrece varios increíbles beneficios como organización 
+                        de Presupuestos, Proyectos Personales, Bancos y Movimientos.
+                    </p>
+                    
+                    <div class="feature-item">
+                        <div class="feature-item__icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="feature-item__content">
+                            <h3>Bancos</h3>
+                            <p>Para facilitar el proceso de Proyecciones, Movimientos y Presupuestos, 
+                            Profesional se conecta a tu cuenta bancaria y monitorea tus gastos con seguridad y privacidad.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-item__icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-item__content">
+                            <h3>Proyecciones</h3>
+                            <p>¿Tienes planes y proyectos personales? Dejanos ayudarte a cumplir tus metas. 
+                            ¡Nuestro sistema te ayudará a calcular tus gastos y presupuestos para planear lo que quieras!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-item__icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="feature-item__content">
+                            <h3>Presupuestos</h3>
+                            <p>¿Se te dificulta dividir y organizar tus gastos y ganancias? Profesional te ayudará 
+                            a categorizar, ordenar y asignar presupuestos para hacer tu ahorro mucho más fácil.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Features image -->
+                <div class="features__image">
+                    <div class="features__screenshot">
+                        <i class="fas fa-desktop"></i>
+                        <div class="screenshot__overlay">
+                            <span>Finanzas Personales Interfaz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta__content">
+                <h2 class="cta__title">¿Te interesa?</h2>
+                <p class="cta__subtitle">Prueba 1 mes GRATIS</p>
+                <button class="btn btn--primary btn--lg cta__btn">
+                    <i class="fas fa-rocket"></i>
+                    Comenzar Ahora
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <i class="fas fa-receipt"></i>
+                        <span>FiscalPOP</span>
+                    </div>
+                    <p class="footer__description">
+                        Excelente y comprensivos servicios de facturación en línea, 
+                        finanzas y proyecciones para tus proyectos personales.
+                    </p>
+                </div>
+                
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4>Servicios</h4>
+                        <ul>
+                            <li><a href="#">Facturación</a></li>
+                            <li><a href="#">Cotizaciones</a></li>
+                            <li><a href="#">Presupuestos</a></li>
+                            <li><a href="#">Proyecciones</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer__column">
+                        <h4>Empresa</h4>
+                        <ul>
+                            <li><a href="#">Acerca de</a></li>
+                            <li><a href="#">Contacto</a></li>
+                            <li><a href="#">Soporte</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer__column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Términos</a></li>
+                            <li><a href="#">Privacidad</a></li>
+                            <li><a href="#">Cookies</a></li>
+                            <li><a href="#">Seguridad</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2024 FiscalPOP. Todos los derechos reservados.</p>
+                <div class="footer__social">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript modules with design patterns -->
+    <script src="/js/modules/AppState.js"></script>
+    <script src="/js/modules/NotificationManager.js"></script>
+    <script src="/js/modules/ApiClient.js"></script>
+    <script src="/js/modules/FormValidator.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

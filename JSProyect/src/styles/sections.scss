@@ -1,0 +1,661 @@
+/**
+ * FiscalPOP Web Application - Sections Styles
+ * 
+ * This file contains styles for specific sections of the website
+ */
+
+// Import variables and mixins
+@import 'variables';
+@import 'mixins';
+
+// ============================================================================
+// SERVICES SECTION
+// ============================================================================
+
+.services {
+  padding: $spacing-20 0;
+  background: linear-gradient(135deg, $white 0%, $gray-50 100%);
+  position: relative;
+  
+  // Subtle background pattern
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 25% 25%, color-with-opacity($primary-color, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, color-with-opacity($accent-color, 0.05) 0%, transparent 50%);
+    z-index: 0;
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.section__header {
+  text-align: center;
+  margin-bottom: $spacing-16;
+  
+  .section__title {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-extrabold;
+    color: $gray-900;
+    margin-bottom: $spacing-4;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, $primary-color, $accent-color);
+      border-radius: $border-radius-full;
+    }
+  }
+  
+  .section__subtitle {
+    font-size: $font-size-lg;
+    color: $gray-600;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: $line-height-relaxed;
+  }
+}
+
+.services__grid {
+  @include grid(1, $spacing-8);
+  
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.service-card {
+  @include card($spacing-8, $shadow-md);
+  text-align: center;
+  position: relative;
+  background: $white;
+  border: 2px solid transparent;
+  transition: all $transition-normal;
+  overflow: hidden;
+  
+  // Hover effect
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-2xl;
+    border-color: $primary-color;
+  }
+  
+  // Featured card
+  &--featured {
+    border-color: $primary-color;
+    box-shadow: $shadow-xl;
+    transform: scale(1.05);
+    background: linear-gradient(135deg, $white 0%, $primary-lightest 100%);
+    
+    &:hover {
+      transform: scale(1.05) translateY(-8px);
+    }
+  }
+  
+  // Badge for featured card
+  &__badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, $primary-color, $primary-light);
+    color: $white;
+    padding: $spacing-2 $spacing-4;
+    border-radius: $border-radius-full;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    box-shadow: $shadow-md;
+    z-index: 1;
+  }
+  
+  // Icon container
+  &__icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, $primary-color, $primary-light);
+    border-radius: $border-radius-full;
+    @include flex(row, center, center);
+    margin: 0 auto $spacing-6;
+    position: relative;
+    box-shadow: $shadow-lg;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      background: linear-gradient(135deg, $primary-color, $primary-light);
+      border-radius: $border-radius-full;
+      opacity: 0.3;
+      z-index: -1;
+    }
+    
+    i {
+      font-size: $font-size-4xl;
+      color: $white;
+    }
+  }
+  
+  // Card content
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $gray-900;
+    margin-bottom: $spacing-4;
+  }
+  
+  &__description {
+    color: $gray-600;
+    margin-bottom: $spacing-6;
+    line-height: $line-height-relaxed;
+  }
+  
+  // Features list
+  &__features {
+    list-style: none;
+    margin-bottom: $spacing-6;
+    text-align: left;
+    
+    li {
+      @include flex(row, flex-start, center);
+      gap: $spacing-3;
+      margin-bottom: $spacing-3;
+      color: $gray-700;
+      font-size: $font-size-sm;
+      
+      i {
+        color: $success-color;
+        font-size: $font-size-base;
+        width: 16px;
+        text-align: center;
+      }
+    }
+  }
+  
+  // Pricing
+  &__price {
+    margin-bottom: $spacing-6;
+    
+    .price__amount {
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-extrabold;
+      color: $primary-color;
+      line-height: 1;
+    }
+    
+    .price__period {
+      color: $gray-600;
+      font-size: $font-size-lg;
+      margin-left: $spacing-1;
+    }
+  }
+  
+  // Button
+  &__btn {
+    width: 100%;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+// ============================================================================
+// FEATURES SECTION
+// ============================================================================
+
+.features {
+  padding: $spacing-20 0;
+  background: linear-gradient(135deg, $gray-50 0%, $white 100%);
+  position: relative;
+  
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.features__content {
+  @include grid(1, $spacing-16);
+  align-items: center;
+  
+  @include respond-to(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.features__list {
+  .features__title {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-extrabold;
+    color: $gray-900;
+    margin-bottom: $spacing-4;
+    line-height: $line-height-tight;
+  }
+  
+  .features__subtitle {
+    font-size: $font-size-lg;
+    color: $gray-600;
+    margin-bottom: $spacing-8;
+    line-height: $line-height-relaxed;
+  }
+}
+
+.feature-item {
+  @include flex(row, flex-start, flex-start);
+  gap: $spacing-4;
+  margin-bottom: $spacing-8;
+  padding: $spacing-4;
+  border-radius: $border-radius-lg;
+  transition: all $transition-normal;
+  
+  &:hover {
+    background-color: color-with-opacity($primary-color, 0.05);
+    transform: translateX(5px);
+  }
+  
+  &__icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, $primary-color, $primary-light);
+    border-radius: $border-radius-xl;
+    @include flex(row, center, center);
+    flex-shrink: 0;
+    box-shadow: $shadow-md;
+    
+    i {
+      font-size: $font-size-2xl;
+      color: $white;
+    }
+  }
+  
+  &__content {
+    flex: 1;
+    
+    h3 {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-semibold;
+      color: $gray-900;
+      margin-bottom: $spacing-2;
+    }
+    
+    p {
+      color: $gray-600;
+      line-height: $line-height-relaxed;
+      margin: 0;
+    }
+  }
+}
+
+.features__image {
+  @include flex(row, center, center);
+  position: relative;
+}
+
+.features__screenshot {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(135deg, $gray-200, $gray-300);
+  border-radius: $border-radius-2xl;
+  @include flex(row, center, center);
+  position: relative;
+  box-shadow: $shadow-xl;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%),
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  
+  i {
+    font-size: 6rem;
+    color: $gray-500;
+    z-index: 1;
+  }
+}
+
+.screenshot__overlay {
+  position: absolute;
+  bottom: $spacing-4;
+  left: $spacing-4;
+  right: $spacing-4;
+  background: rgba($gray-900, 0.9);
+  color: $white;
+  padding: $spacing-3;
+  border-radius: $border-radius-md;
+  text-align: center;
+  font-weight: $font-weight-medium;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+// ============================================================================
+// CTA SECTION
+// ============================================================================
+
+.cta {
+  padding: $spacing-20 0;
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 50%, $accent-color 100%);
+  color: $white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  
+  // Animated background elements
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    animation: float 15s ease-in-out infinite;
+    z-index: 0;
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+  
+  &__content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  &__title {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-extrabold;
+    margin-bottom: $spacing-4;
+    color: $white;
+    
+    @include respond-to(lg) {
+      font-size: $font-size-5xl;
+    }
+  }
+  
+  &__subtitle {
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-8;
+    opacity: 0.9;
+    font-weight: $font-weight-medium;
+  }
+  
+  &__btn {
+    background-color: $white;
+    color: $primary-color;
+    border-color: $white;
+    font-weight: $font-weight-semibold;
+    box-shadow: $shadow-xl;
+    
+    &:hover {
+      background-color: $gray-100;
+      color: $primary-dark;
+      transform: translateY(-3px);
+      box-shadow: $shadow-2xl;
+    }
+  }
+}
+
+// ============================================================================
+// FOOTER SECTION
+// ============================================================================
+
+.footer {
+  background: linear-gradient(135deg, $gray-900 0%, $gray-800 100%);
+  color: $gray-300;
+  padding: $spacing-16 0 $spacing-8;
+  position: relative;
+  
+  // Subtle pattern overlay
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(255,255,255,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(255,255,255,0.03) 0%, transparent 50%);
+    z-index: 0;
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.footer__content {
+  @include grid(1, $spacing-16);
+  margin-bottom: $spacing-8;
+  
+  @include respond-to(lg) {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.footer__brand {
+  max-width: 400px;
+  
+  .footer__logo {
+    @include flex(row, flex-start, center);
+    gap: $spacing-2;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $white;
+    margin-bottom: $spacing-4;
+    
+    i {
+      color: $primary-color;
+      font-size: $font-size-2xl;
+    }
+  }
+  
+  .footer__description {
+    color: $gray-400;
+    line-height: $line-height-relaxed;
+    margin: 0;
+  }
+}
+
+.footer__links {
+  @include grid(1, $spacing-8);
+  
+  @include respond-to(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.footer__column {
+  h4 {
+    color: $white;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-4;
+  }
+  
+  ul {
+    list-style: none;
+  }
+  
+  li {
+    margin-bottom: $spacing-2;
+  }
+  
+  a {
+    color: $gray-400;
+    text-decoration: none;
+    transition: color $transition-fast;
+    font-size: $font-size-sm;
+    
+    &:hover {
+      color: $white;
+      text-decoration: none;
+    }
+  }
+}
+
+.footer__bottom {
+  @include flex(column, center, center);
+  gap: $spacing-4;
+  padding-top: $spacing-8;
+  border-top: 1px solid $gray-800;
+  text-align: center;
+  
+  @include respond-to(md) {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+  
+  p {
+    margin: 0;
+    color: $gray-500;
+    font-size: $font-size-sm;
+  }
+}
+
+.footer__social {
+  @include flex(row, center, center);
+  gap: $spacing-3;
+  
+  a {
+    width: 40px;
+    height: 40px;
+    background-color: $gray-800;
+    border-radius: $border-radius-full;
+    @include flex(row, center, center);
+    color: $gray-400;
+    transition: all $transition-fast;
+    text-decoration: none;
+    
+    &:hover {
+      background-color: $primary-color;
+      color: $white;
+      transform: translateY(-2px);
+      box-shadow: $shadow-md;
+      text-decoration: none;
+    }
+  }
+}
+
+// ============================================================================
+// RESPONSIVE ADJUSTMENTS
+// ============================================================================
+
+@include respond-to(md) {
+  .navbar__nav {
+    display: none;
+  }
+  
+  .navbar__toggle {
+    display: block;
+  }
+  
+  .hero .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .hero__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .hero__trust {
+    justify-content: center;
+  }
+  
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .service-card--featured {
+    transform: none;
+  }
+  
+  .service-card--featured:hover {
+    transform: translateY(-8px);
+  }
+  
+  .features__content {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer__content {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer__links {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include respond-to(sm) {
+  .container {
+    padding: 0 $spacing-3;
+  }
+  
+  .hero {
+    padding: $spacing-12 0;
+  }
+  
+  .hero__title {
+    font-size: $font-size-3xl;
+  }
+  
+  .section__title {
+    font-size: $font-size-3xl;
+  }
+  
+  .service-card {
+    padding: $spacing-6;
+  }
+  
+  .features {
+    padding: $spacing-12 0;
+  }
+  
+  .cta {
+    padding: $spacing-12 0;
+  }
+  
+  .cta__title {
+    font-size: $font-size-3xl;
+  }
+}

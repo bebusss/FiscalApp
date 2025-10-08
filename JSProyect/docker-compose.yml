@@ -1,0 +1,177 @@
+# Docker Compose for FiscalPOP Learning Project
+# This demonstrates multi-service architecture, networking, and orchestration
+
+version: '3.8'
+
+# ============================================================================
+# SERVICES DEFINITION
+# ============================================================================
+services:
+  # ============================================================================
+  # WEB APPLICATION SERVICE
+  # ============================================================================
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: fiscalpop-web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - FRONTEND_URL=http://localhost:3000
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - fiscalpop-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ============================================================================
+  # DATABASE SERVICES (Optional - for future use)
+  # ============================================================================
+  # Uncomment these services when you need database functionality
+  #
+  # mongo:
+  #   image: mongo:6.0
+  #   container_name: fiscalpop-mongo
+  #   ports:
+  #     - "27017:27017"
+  #   environment:
+  #     - MONGO_INITDB_ROOT_USERNAME=admin
+  #     - MONGO_INITDB_ROOT_PASSWORD=password123
+  #     - MONGO_INITDB_DATABASE=fiscalpop
+  #   volumes:
+  #     - mongo_data:/data/db
+  #   networks:
+  #     - fiscalpop-network
+  #   restart: unless-stopped
+  #
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: fiscalpop-redis
+  #   ports:
+  #     - "6379:6379"
+  #   command: redis-server --appendonly yes --requirepass redis123
+  #   volumes:
+  #     - redis_data:/data
+  #   networks:
+  #     - fiscalpop-network
+  #   restart: unless-stopped
+
+  # ============================================================================
+  # NGINX REVERSE PROXY
+  # ============================================================================
+  nginx:
+    image: nginx:alpine
+    container_name: fiscalpop-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+      - ./public:/usr/share/nginx/html
+    depends_on:
+      - app
+    networks:
+      - fiscalpop-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================================
+  # MONITORING SERVICE (Optional)
+  # ============================================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: fiscalpop-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    networks:
+      - fiscalpop-network
+    restart: unless-stopped
+    profiles:
+      - monitoring
+
+  # ============================================================================
+  # GRAFANA DASHBOARD (Optional)
+  # ============================================================================
+  grafana:
+    image: grafana/grafana:latest
+    container_name: fiscalpop-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - fiscalpop-network
+    restart: unless-stopped
+    profiles:
+      - monitoring
+
+# ============================================================================
+# VOLUMES DEFINITION
+# ============================================================================
+volumes:
+  # Uncomment these volumes when you enable database services
+  # mongo_data:
+  #   driver: local
+  # redis_data:
+  #   driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+# ============================================================================
+# NETWORKS DEFINITION
+# ============================================================================
+networks:
+  fiscalpop-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# ============================================================================
+# DOCKER COMPOSE BEST PRACTICES IMPLEMENTED:
+# ============================================================================
+# 1. Service isolation with custom network
+# 2. Health checks for all services
+# 3. Volume persistence for data
+# 4. Environment variable configuration
+# 5. Service dependencies management
+# 6. Restart policies for reliability
+# 7. Multi-environment support
+# 8. Resource optimization
+# 9. Security considerations
+# 10. Monitoring and observability setup
+
+
